@@ -16,7 +16,11 @@ Alles liegt in diesem Ordner `store\` bereit:
 
 ---
 
-## 0. Vorbereitung (ca. 20 Minuten)
+**Datenschutzerklärung (online):** https://hackerboy-andy.github.io/artikel-pdf-datenschutz/
+Quelle: öffentliches Repo `hackerboy-andy/artikel-pdf-datenschutz`. Zum Ändern `store\datenschutz.html` anpassen, als `index.html` dorthin kopieren und pushen.
+**Code:** privates Repo https://github.com/hackerboy-andy/artikel-pdf
+
+## 0. Vorbereitung (erledigt)
 
 1. In `datenschutz.html` die Platzhalter **[NAME]** und **[E-MAIL-ADRESSE]** ersetzen. **[ANSCHRIFT]** nur ausfüllen, wenn du als Händler veröffentlichst, sonst die Zeile löschen.
 2. `datenschutz.html` öffentlich ablegen, am einfachsten mit **GitHub Pages**:

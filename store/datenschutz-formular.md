@@ -22,7 +22,7 @@ Google fragt hier nach Daten, die die Erweiterung *erhebt oder überträgt*. Ehr
 - Ich verwende oder übertrage Nutzerdaten nicht für Zwecke, die nichts mit dem einzigen Zweck zu tun haben.
 - Ich verwende oder übertrage Nutzerdaten nicht zur Bestimmung der Kreditwürdigkeit oder für Kredite.
 
-**URL der Datenschutzerklärung:** öffentliche Adresse, unter der `datenschutz.html` liegt (siehe unten).
+**URL der Datenschutzerklärung:** https://hackerboy-andy.github.io/artikel-pdf-datenschutz/
 
 ## Microsoft Edge Add-ons – Partner Center
 

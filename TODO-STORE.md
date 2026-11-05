@@ -15,7 +15,8 @@ Die komplette Schritt-für-Schritt-Anleitung steht in **[store/ANLEITUNG-STORE.m
 
 ## Für dich
 
-- [ ] In `store\datenschutz.html` Name und E-Mail eintragen, dann veröffentlichen (z. B. GitHub Pages)
+- [x] Datenschutzerklärung mit Impressum veröffentlicht: https://hackerboy-andy.github.io/artikel-pdf-datenschutz/
+- [x] Code im privaten Repo: https://github.com/hackerboy-andy/artikel-pdf
 - [ ] Chrome-Entwicklerkonto (5 $) und Microsoft Partner Center (kostenlos) anlegen
 - [ ] Falls FAU-Anstellung und Gewinnabsicht: Nebentätigkeit klären
 - [ ] Hochladen, „nicht gelistet“ bzw. „ausgeblendet“ wählen, einreichen
