@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Große Werbekachel 1400x560</title>
+<style>
+  html, body { margin: 0; width: 1400px; height: 560px; overflow: hidden; }
+  body { background: #f4f1ea; font-family: "Segoe UI", system-ui, sans-serif; color: #1b1b1b; position: relative; }
+  .icon { position: absolute; left: 110px; top: 120px; width: 150px; height: 150px; border-radius: 33px; background: #222; }
+  .sheet { position: absolute; left: 36px; top: 24px; width: 78px; height: 102px; background: #fff; }
+  .sheet i { position: absolute; left: 11px; height: 8px; background: #999; }
+  .sheet i.t { background: #222; height: 12px; top: 14px; width: 46px; }
+  h1 { position: absolute; left: 300px; top: 118px; margin: 0; font: 700 64px/1.1 Georgia, "Sitka Text", serif; }
+  .sub { position: absolute; left: 302px; top: 205px; margin: 0; width: 420px; font-size: 24px; line-height: 1.45; color: #444; }
+  .chips { position: absolute; left: 110px; bottom: 96px; display: flex; gap: 14px; }
+  .chips span { font-size: 20px; padding: 8px 18px; border-radius: 24px; background: #fff; border: 1px solid #d9d4c7; }
+  /* Rechts: stilisierte Druckseite */
+  .page { position: absolute; right: 120px; top: 60px; width: 360px; height: 480px; background: #fff; border: 1px solid #d4d3ce; box-shadow: 0 18px 40px rgba(0,0,0,.10); }
+  .page .run { position: absolute; left: 32px; right: 32px; top: 30px; border-bottom: 1px solid #ddd; padding-bottom: 6px; font-size: 11px; color: #888; letter-spacing: .1em; text-align: center; }
+  .page .t { position: absolute; left: 32px; right: 32px; top: 64px; font: 700 26px/1.15 Georgia, serif; text-align: center; }
+  .page .d { position: absolute; left: 48px; right: 48px; top: 136px; font: italic 13px/1.4 Georgia, serif; color: #555; text-align: center; }
+  .page .img { position: absolute; left: 32px; right: 32px; top: 190px; height: 120px; background: #c9d3d8; overflow: hidden; }
+  .page .img::before { content: ""; position: absolute; left: 40px; bottom: 0; border-left: 70px solid transparent; border-right: 70px solid transparent; border-bottom: 70px solid #6f7f76; }
+  .page .img::after { content: ""; position: absolute; right: 50px; top: 18px; width: 34px; height: 34px; border-radius: 50%; background: #f2e6c8; }
+  .page .l { position: absolute; left: 32px; height: 7px; background: #d0d0d0; border-radius: 2px; }
+  .page .cap { position: absolute; left: 32px; top: 300px; }
+</style>
+</head>
+<body>
+  <div class="icon"><div class="sheet"><i class="t"></i><i style="top:36px;width:56px"></i><i style="top:51px;width:56px"></i><i style="top:66px;width:56px"></i><i style="top:81px;width:36px"></i></div></div>
+  <h1>Artikel als PDF</h1>
+  <p class="sub">Artikel und PDFs ruhig lesen – ohne Werbung, auf Papier oder dem E&#8209;Reader.</p>
+  <div class="chips"><span>PDF</span><span>EPUB</span><span>Kindle · tolino · reMarkable</span><span>Notion</span></div>
+
+  <div class="page">
+    <div class="run">THE EXAMPLE TIMES · ESSAY</div>
+    <div class="t">Reading Slowly in a Fast World</div>
+    <div class="d">Why calm, clutter-free pages make long articles easier to read</div>
+    <div class="img"></div>
+    <div class="l" style="top:330px;width:296px"></div>
+    <div class="l" style="top:346px;width:296px"></div>
+    <div class="l" style="top:362px;width:280px"></div>
+    <div class="l" style="top:378px;width:296px"></div>
+    <div class="l" style="top:394px;width:190px"></div>
+    <div class="l" style="top:418px;width:296px"></div>
+    <div class="l" style="top:434px;width:240px"></div>
+  </div>
+</body>
+</html>

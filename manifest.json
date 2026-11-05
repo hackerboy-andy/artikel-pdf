@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "Artikel als PDF",
+  "version": "1.0.0",
+  "description": "Artikel und PDFs als saubere PDF- oder EPUB-Datei speichern – zum Drucken oder für Kindle, tolino, reMarkable und Notion.",
+  "minimum_chrome_version": "120",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Artikel als PDF (Alt+Shift+P)",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "permissions": ["activeTab", "scripting", "storage", "downloads"],
+  "host_permissions": ["file:///*"],
+  "optional_permissions": ["debugger"],
+  "optional_host_permissions": ["<all_urls>", "https://api.notion.com/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "options_page": "options.html",
+  "commands": {
+    "_execute_action": {
+      "suggested_key": { "default": "Alt+Shift+P" },
+      "description": "Druckansicht für den aktuellen Artikel oder das PDF öffnen"
+    }
+  }
+}

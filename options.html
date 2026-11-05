@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Artikel als PDF – Einstellungen</title>
+  <link rel="icon" href="icons/icon32.png">
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main>
+    <h1>Artikel als PDF – Einstellungen</h1>
+
+    <section>
+      <h2>Ablage</h2>
+      <label for="folder">Unterordner im Download-Ordner</label>
+      <input id="folder" type="text" placeholder="Artikel">
+      <p class="hint">
+        PDFs und EPUBs landen in <code>Downloads\<span id="folder-preview">Artikel</span></code>.
+        Damit die Dateien automatisch in <strong>OneDrive</strong> oder <strong>Google Drive</strong> landen,
+        diesen Ordner einmalig mit dem Cloud-Ordner verknüpfen (Anleitung in ANLEITUNG.md).
+      </p>
+      <label class="check"><input id="embedImages" type="checkbox"> Bilder in EPUB-Dateien einbetten</label>
+      <p class="hint">Dafür fragt der Browser beim ersten EPUB einmalig nach Zugriff auf Webseiten (um die Bilder zu laden).</p>
+    </section>
+
+    <section>
+      <h2>E-Reader</h2>
+      <label for="kindleUrl">Kindle – „Send to Kindle“-Seite</label>
+      <input id="kindleUrl" type="url">
+      <p class="hint">Für ein Amazon.com-Konto: <code>https://www.amazon.com/sendtokindle</code></p>
+
+      <label for="remarkableUrl">reMarkable – Upload-Seite</label>
+      <input id="remarkableUrl" type="url">
+      <label for="remarkableFormat">Format für reMarkable</label>
+      <select id="remarkableFormat">
+        <option value="pdf">PDF (Layout bleibt, gut zum Annotieren – Vorlage „E-Reader“ empfohlen)</option>
+        <option value="epub">EPUB (Text fließt, Schrift einstellbar)</option>
+      </select>
+
+      <label for="tolinoUrl">tolino – Webreader</label>
+      <input id="tolinoUrl" type="url">
+    </section>
+
+    <section>
+      <h2>Notion</h2>
+      <ol class="steps">
+        <li>Auf <a href="https://www.notion.so/profile/integrations" target="_blank" rel="noopener">notion.so/profile/integrations</a> eine <em>interne Integration</em> anlegen und das Token kopieren.</li>
+        <li>In Notion die Zielseite oder -datenbank öffnen → <em>•••</em> → <em>Verbindungen</em> → deine Integration hinzufügen.</li>
+        <li>Token und Link der Seite/Datenbank hier eintragen.</li>
+      </ol>
+      <label for="notionToken">Integration-Token</label>
+      <input id="notionToken" type="password" autocomplete="off" placeholder="ntn_…">
+      <label for="notionTarget">Zielseite oder -datenbank (Link oder ID)</label>
+      <input id="notionTarget" type="text" placeholder="https://www.notion.so/…">
+      <p class="hint">
+        Bei einer Datenbank werden – falls vorhanden – auch eine URL- und eine Datumsspalte befüllt.
+        Das Token wird nur lokal in diesem Browser gespeichert.
+      </p>
+    </section>
+
+    <section>
+      <h2>Gemerkte Aufräum-Regeln</h2>
+      <p class="hint">Blöcke, die du in der Druckansicht mit „Aufräumen“ entfernt und dir für eine Website gemerkt hast.</p>
+      <div id="rules"></div>
+      <p class="hint"><button id="export-rules" class="secondary" type="button">Regeln als Datei exportieren</button></p>
+    </section>
+
+    <section>
+      <h2>Erweitert</h2>
+      <label class="check"><input id="devMode" type="checkbox"> Entwicklerfunktionen anzeigen</label>
+      <p class="hint">Zeigt im Menü „Mehr“ den Punkt „Testkopie für Regel-Entwicklung speichern“. Damit lässt sich eine Artikelseite als Datei sichern, um die Aufräum-Regeln zu verbessern.</p>
+    </section>
+
+    <div class="actions">
+      <button id="save" class="primary">Speichern</button>
+      <span id="saved" role="status" aria-live="polite"></span>
+    </div>
+  </main>
+  <script src="exporters.js"></script>
+  <script src="notion.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

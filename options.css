@@ -1,0 +1,51 @@
+:root { --ink: #1b1b1b; --muted: #666; --rule: #dedede; }
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #f4f3ef;
+  color: var(--ink);
+  font: 14px/1.5 "Segoe UI", system-ui, sans-serif;
+}
+main { max-width: 640px; margin: 0 auto; padding: 32px 16px 64px; }
+h1 { font-size: 22px; margin: 0 0 20px; }
+section {
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 18px 20px 14px;
+  margin-bottom: 16px;
+}
+h2 { font-size: 16px; margin: 0 0 12px; }
+label { display: block; font-weight: 600; margin: 12px 0 4px; }
+label.check { font-weight: 400; display: flex; gap: 8px; align-items: center; }
+input[type="text"], input[type="url"], input[type="password"], select {
+  width: 100%;
+  font: inherit;
+  padding: 7px 9px;
+  border: 1px solid #c9c9c9;
+  border-radius: 6px;
+  background: #fff;
+}
+.hint { color: var(--muted); font-size: 12.5px; margin: 6px 0 4px; }
+.steps { margin: 0 0 6px; padding-left: 20px; color: #333; }
+.steps li { margin-bottom: 4px; }
+code { font-size: 12px; background: #f1f1ee; padding: 1px 4px; border-radius: 4px; }
+.actions { display: flex; align-items: center; gap: 12px; }
+button {
+  font: inherit;
+  padding: 7px 16px;
+  border-radius: 6px;
+  border: 1px solid #1f1f1f;
+  background: #1f1f1f;
+  color: #fff;
+  cursor: pointer;
+}
+button:hover { background: #3a3a3a; }
+button.secondary { background: #fff; color: var(--ink); border-color: #c9c9c9; }
+button.secondary:hover { background: #f3f3f1; }
+.rule-site { font-weight: 600; margin: 10px 0 4px; }
+.rule { display: flex; gap: 10px; align-items: baseline; padding: 4px 0; border-bottom: 1px solid #f0f0ee; font-size: 13px; }
+.rule span { flex: 1; color: #333; }
+.rule button { padding: 2px 8px; font-size: 12px; background: #fff; color: #b3261e; border-color: #e3b9b5; }
+#saved { color: #2e7d32; }
+#saved.err { color: #b3261e; }

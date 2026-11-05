@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Demo paper</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm 20mm; }
+  body { font: 10pt/1.38 "Times New Roman", Times, serif; color: #000; margin: 0; }
+  h1 { font: bold 17pt/1.2 "Times New Roman", serif; text-align: center; margin: 0 0 8pt; }
+  .authors { text-align: center; font-size: 11pt; margin: 0 0 2pt; }
+  .affil { text-align: center; font-size: 9pt; margin: 0 0 14pt; }
+  .abstract { margin: 0 8% 14pt; font-size: 9.5pt; }
+  .abstract b { display: block; text-align: center; margin-bottom: 3pt; }
+  .cols { column-count: 2; column-gap: 7mm; text-align: justify; hyphens: auto; }
+  h2 { font: bold 11pt "Times New Roman", serif; margin: 10pt 0 4pt; break-after: avoid; }
+  p { margin: 0 0 5pt; text-indent: 0; }
+  figure { margin: 6pt 0 8pt; break-inside: avoid; }
+  figure svg { width: 100%; height: auto; display: block; }
+  figcaption { font-size: 9pt; margin-top: 3pt; }
+  .eq { text-align: center; margin: 6pt 0; font-style: italic; position: relative; }
+  .eq span { position: absolute; right: 0; font-style: normal; }
+  table { width: 100%; border-collapse: collapse; font-size: 8.5pt; }
+  th, td { border-bottom: 0.5pt solid #000; padding: 2pt 3pt; text-align: left; }
+  .refs p { font-size: 8.5pt; padding-left: 1.4em; text-indent: -1.4em; margin-bottom: 3pt; }
+</style>
+</head>
+<body>
+<h1>Reading Slowly in a Fast World: A Field Study of Offline Article Reading</h1>
+<p class="authors">Alex Example and Robin Sample</p>
+<p class="affil">Institute for Imaginary Media Studies, Example University · alex@example.org</p>
+<div class="abstract"><b>Abstract</b>We study how readers move long online articles to paper and e-readers. In a fictional field study with 120 participants we find that removing visual clutter increases reported comprehension and reading time. We discuss implications for tools that prepare web content for calm, offline reading.</div>
+<div class="cols">
+<h2>1 Introduction</h2>
+<p>Long-form journalism is increasingly read on screens that compete for attention. Pop-up dialogs, inline advertising and endless recommendation lists interrupt the flow of reading and make printing difficult. Many readers therefore copy articles into documents or print them, often with poor results.</p>
+<p>This paper examines a simple question: does a clean, typographically careful version of an article change how people read it? We focus on two settings that are common among knowledge workers, namely printing on paper and reading on an e-ink device.</p>
+<h2>2 Related Work</h2>
+<p>Earlier work on reading comprehension has compared screens and paper in controlled settings. Fewer studies look at the preparation step, in which readers transform a web page into a document they can annotate and keep. Reader modes in browsers address part of this problem but rarely produce documents that are suitable for printing or archiving.</p>
+<figure>
+<svg viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg" font-family="Arial" font-size="9">
+<line x1="30" y1="130" x2="290" y2="130" stroke="#000"/><line x1="30" y1="10" x2="30" y2="130" stroke="#000"/>
+<rect x="55" y="70" width="40" height="60" fill="#888"/><rect x="125" y="45" width="40" height="85" fill="#555"/><rect x="195" y="25" width="40" height="105" fill="#222"/>
+<text x="75" y="142" text-anchor="middle">Web</text><text x="145" y="142" text-anchor="middle">Paper</text><text x="215" y="142" text-anchor="middle">E-ink</text>
+</svg>
+<figcaption>Figure 1: Mean reading time per article in the three conditions (fictional data).</figcaption>
+</figure>
+<h2>3 Method</h2>
+<p>Participants read three articles in randomized order: once on the original web page, once as a cleaned printout and once on an e-reader. After each article they answered comprehension questions and rated their experience. We model the comprehension score as</p>
+<div class="eq">S = α · R + β · C + ε<span>(1)</span></div>
+<p>where R is the reading time, C the clutter index of the page and ε an error term. All numbers reported here are invented for demonstration purposes.</p>
+<h2>4 Results</h2>
+<p>Readers spent more time on cleaned versions and reported fewer interruptions. The effect was strongest for long articles with many embedded elements. Table 1 summarizes the comprehension scores across conditions.</p>
+<figure>
+<table><tr><th>Condition</th><th>Score</th><th>Time (min)</th></tr><tr><td>Web page</td><td>61.2</td><td>7.4</td></tr><tr><td>Printout</td><td>72.8</td><td>9.1</td></tr><tr><td>E-reader</td><td>70.5</td><td>9.8</td></tr></table>
+<figcaption>Table 1: Comprehension scores and reading times (fictional data).</figcaption>
+</figure>
+<p>Participants also preferred documents that kept images with their captions and showed the source of the article at the end. Several mentioned that they would like to send articles directly to their e-reader.</p>
+<h2>5 Conclusion</h2>
+<p>Preparing articles for calm reading is a small step with a noticeable effect. Tools that remove clutter while keeping the structure of the original article can make offline reading easier for many people.</p>
+<h2>References</h2>
+<div class="refs">
+<p>Example, A. (2024). Reading on paper and screens: A fictional overview. Journal of Imaginary Studies, 12(3), 45–67.</p>
+<p>Sample, R., &amp; Example, A. (2025). Clutter and comprehension in online news. Proceedings of the Workshop on Calm Technology, 101–110.</p>
+<p>Placeholder, P. (2023). E-ink devices in everyday knowledge work. Imaginary Press.</p>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,427 @@
+/* Druckansicht: auf dem Bildschirm als A4-Blatt, im Druck/PDF ohne Leiste. */
+
+:root {
+  --serif: "Sitka Text", Charter, "Bitstream Charter", Cambria, Georgia, serif;
+  --sans: "Segoe UI", system-ui, -apple-system, sans-serif;
+  --fs: 11pt;
+  --ink: #1b1b1b;
+  --muted: #6b6b6b;
+  --rule: #d9d9d9;
+  --desk: #e9e8e4;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; }
+body {
+  background: var(--desk);
+  color: var(--ink);
+  font-family: var(--sans);
+}
+
+/* ---------- Werkzeugleiste (nur Bildschirm) ---------- */
+
+#toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  padding: 10px 16px;
+  background: #fff;
+  border-bottom: 1px solid var(--rule);
+  font-size: 13px;
+}
+#toolbar .brand { font-weight: 600; }
+#toolbar .spacer { flex: 1; }
+#toolbar .group { display: flex; align-items: center; gap: 4px; }
+#toolbar button {
+  font: inherit;
+  padding: 5px 10px;
+  border: 1px solid #c9c9c9;
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+}
+#toolbar button:hover { background: #f3f3f1; }
+#toolbar button[aria-pressed="true"] { background: #ecebe7; border-color: #9a9a9a; }
+#toolbar button.primary { background: #1f1f1f; border-color: #1f1f1f; color: #fff; }
+#toolbar button.primary:hover { background: #3a3a3a; }
+#toolbar #size-label { min-width: 44px; text-align: center; color: var(--muted); }
+#toolbar .check { display: flex; align-items: center; gap: 5px; cursor: pointer; }
+#toolbar .select { display: flex; align-items: center; gap: 6px; }
+#toolbar select {
+  font: inherit;
+  padding: 4px 6px;
+  border: 1px solid #c9c9c9;
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ink);
+}
+
+/* ---------- Blatt ---------- */
+
+#page { padding: 24px 16px 48px; }
+
+#article {
+  width: 210mm;
+  max-width: 100%;
+  min-height: 297mm;
+  margin: 0 auto;
+  padding: 17mm 16mm 18mm;
+  background: #fff;
+  border: 1px solid #d4d3ce;
+  font-family: var(--article-font, var(--serif));
+  font-size: var(--fs);
+  line-height: 1.5;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  font-kerning: normal;
+  font-variant-ligatures: common-ligatures;
+}
+
+#running {
+  display: flex;
+  justify-content: space-between;
+  gap: 1em;
+  padding-bottom: 2mm;
+  margin-bottom: 7mm;
+  border-bottom: 0.6pt solid var(--rule);
+  font-family: var(--sans);
+  font-size: 7.5pt;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
+
+#title {
+  margin: 0 0 0.35em;
+  font-size: calc(var(--fs) * 2.15);
+  line-height: 1.14;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  hyphens: manual;
+}
+
+#dek {
+  margin: 0 0 0.8em;
+  font-size: 1.15em;
+  line-height: 1.4;
+  font-style: italic;
+  color: #3d3d3d;
+  hyphens: manual;
+}
+#dek:empty { display: none; }
+
+#meta {
+  margin: 0 0 6mm;
+  font-family: var(--sans);
+  font-size: 8pt;
+  color: var(--muted);
+}
+#meta:empty { display: none; }
+
+/* ---------- Fließtext ---------- */
+
+#body p {
+  margin: 0 0 0.65em;
+  text-align: justify;
+  orphans: 3;
+  widows: 3;
+}
+#body h2, #body h3, #body h4 {
+  margin: 1.2em 0 0.4em;
+  line-height: 1.25;
+  break-after: avoid;
+  hyphens: manual;
+}
+#body h2 { font-size: 1.3em; }
+#body h3 { font-size: 1.12em; }
+#body h4 { font-size: 1em; }
+#body ul, #body ol { margin: 0 0 0.8em; padding-left: 1.4em; }
+#body li { margin-bottom: 0.25em; }
+#body blockquote {
+  margin: 1em 0;
+  padding: 0 0 0 1em;
+  border-left: 2pt solid var(--rule);
+  font-style: italic;
+  color: #333;
+}
+#body hr { border: 0; border-top: 0.6pt solid var(--rule); margin: 1.2em 0; }
+#body table { border-collapse: collapse; font-family: var(--sans); font-size: 8.5pt; margin: 1em 0; }
+#body th, #body td { border-bottom: 0.5pt solid var(--rule); padding: 3px 6px; text-align: left; }
+#body pre, #body code { font-size: 0.85em; white-space: pre-wrap; }
+
+#article a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: #b8b8b8;
+  text-underline-offset: 2px;
+}
+
+/* ---------- Bilder ---------- */
+
+#article figure, #body picture {
+  margin: 1em 0 1.1em;
+  break-inside: avoid;
+}
+#article img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  max-height: 100mm;
+  margin: 0 auto;
+  object-fit: contain;
+}
+#body p img { margin: 0.6em auto; }
+#article figcaption {
+  margin-top: 0.45em;
+  font-family: var(--sans);
+  font-size: 7.5pt;
+  line-height: 1.4;
+  color: var(--muted);
+  text-align: left;
+  hyphens: manual;
+}
+
+.no-images #article img,
+.no-images #article figure,
+.no-images #article picture,
+.no-images #article video { display: none !important; }
+
+/* ---------- Zwei Spalten ---------- */
+
+.cols-2 #body {
+  column-count: 2;
+  column-gap: 7mm;
+  column-rule: 0.5pt solid #ececec;
+}
+.cols-2 #body h2, .cols-2 #body h3 { break-after: avoid; }
+.cols-2 #article img { max-height: 75mm; }
+/* Schmale Spalten: Flattersatz, sonst entstehen ohne Silbentrennung große Lücken. */
+.cols-2 #body p { text-align: left; }
+
+/* ---------- Quelle ---------- */
+
+#source {
+  margin-top: 8mm;
+  padding-top: 2mm;
+  border-top: 0.6pt solid var(--rule);
+  font-family: var(--sans);
+  font-size: 7.5pt;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+  break-inside: avoid;
+}
+#source a { color: inherit; }
+#source .print-note { display: block; margin-top: 1mm; }
+#article figcaption .credit { color: #9a9a9a; }
+
+/* ---------- Fehler ---------- */
+
+#error {
+  max-width: 560px;
+  margin: 40px auto;
+  padding: 20px 24px;
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 1.55;
+}
+#error h2 { margin: 0 0 8px; font-size: 17px; }
+
+/* ---------- PDF → E-Book ---------- */
+
+#body p.front { text-align: center; font-family: var(--sans); font-size: 8.5pt; color: var(--muted); line-height: 1.45; }
+#body figure.formula { margin: 0.6em 0; text-align: center; }
+#body figure.formula img { max-height: none; display: inline-block; }
+#body p.ref { font-size: 0.86em; text-align: left; padding-left: 1.6em; text-indent: -1.6em; margin-bottom: 0.35em; }
+#body p.footnote { font-size: 0.8em; color: #444; margin-bottom: 0.3em; }
+.is-pdf #article img { max-height: 160mm; }
+.dropzone {
+  margin-top: 14px;
+  padding: 28px 16px;
+  border: 2px dashed #c9c9c9;
+  border-radius: 10px;
+  text-align: center;
+  color: var(--muted);
+}
+.dropzone.over { border-color: #1f5fa8; background: #f0f6fd; }
+.dropzone input { margin-top: 10px; }
+#error button { margin: 8px 0 0; font: inherit; padding: 6px 12px; border-radius: 6px; border: 1px solid #1f1f1f; background: #1f1f1f; color: #fff; cursor: pointer; }
+
+/* ---------- Menü "Mehr" und Statusmeldung ---------- */
+
+#toolbar .menu { position: relative; }
+#toolbar .menu summary {
+  list-style: none;
+  padding: 5px 10px;
+  border: 1px solid #c9c9c9;
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+  user-select: none;
+}
+#toolbar .menu summary::-webkit-details-marker { display: none; }
+#toolbar .menu[open] summary { background: #ecebe7; }
+#toolbar .menu-list {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 4px);
+  min-width: 280px;
+  padding: 6px;
+  background: #fff;
+  border: 1px solid #c9c9c9;
+  border-radius: 8px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+  display: flex;
+  flex-direction: column;
+}
+#toolbar .menu-list button {
+  border: 0;
+  border-radius: 5px;
+  text-align: left;
+  padding: 7px 10px;
+}
+#toolbar .menu-list hr { border: 0; border-top: 1px solid #ececec; margin: 4px 2px; }
+
+#status {
+  position: sticky;
+  top: 51px;
+  z-index: 9;
+  margin: 0;
+  padding: 9px 16px;
+  font-size: 13px;
+  line-height: 1.45;
+  background: #fff8e1;
+  border-bottom: 1px solid #ecdca8;
+}
+#status.ok { background: #e9f5ec; border-color: #b9dcc2; }
+body.busy, body.busy * { cursor: progress !important; }
+
+/* Aufräum-Modus */
+body.picking #article { cursor: crosshair; }
+body.picking #article a { pointer-events: auto; }
+.pick-hover {
+  outline: 2px dashed #c0392b !important;
+  outline-offset: 2px;
+  background: rgba(192, 57, 43, 0.07) !important;
+}
+#status a + a { margin-left: 12px; }
+#status.err { background: #fdecea; border-color: #f0bcb6; }
+#status a { color: inherit; }
+
+/* ---------- Vorlage: Magazin ---------- */
+
+.tpl-magazine #running { justify-content: center; text-transform: uppercase; letter-spacing: 0.12em; }
+.tpl-magazine #running #saved-label { display: none; }
+.tpl-magazine #title {
+  text-align: center;
+  font-size: calc(var(--fs) * 2.7);
+  line-height: 1.08;
+  margin: 2mm 0 0.4em;
+}
+.tpl-magazine #dek { text-align: center; font-size: 1.25em; margin-bottom: 0.6em; }
+.tpl-magazine #meta {
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 7pt;
+  padding-bottom: 5mm;
+  border-bottom: 0.6pt solid var(--ink);
+}
+.tpl-magazine #body p.lead::first-letter {
+  float: left;
+  font-size: 3.55em;
+  line-height: 0.82;
+  font-weight: 700;
+  padding: 0.07em 0.08em 0 0;
+}
+.tpl-magazine #body blockquote {
+  border: 0;
+  border-top: 1pt solid var(--ink);
+  border-bottom: 1pt solid var(--ink);
+  padding: 0.6em 0;
+  margin: 1.2em 0;
+  font-size: 1.3em;
+  line-height: 1.3;
+  text-align: center;
+  color: var(--ink);
+  break-inside: avoid;
+}
+.tpl-magazine #body h2 { text-transform: none; font-size: 1.35em; }
+
+/* ---------- Vorlage: Kompakt ---------- */
+
+.tpl-compact #page, .tpl-compact #article { page: compact; }
+.tpl-compact #article { padding: 11mm 12mm 13mm; line-height: 1.38; }
+.tpl-compact #running { margin-bottom: 4mm; }
+.tpl-compact #title { font-size: calc(var(--fs) * 1.75); }
+.tpl-compact #dek { font-size: 1.05em; margin-bottom: 0.5em; }
+.tpl-compact #meta { margin-bottom: 4mm; }
+.tpl-compact #body p { margin-bottom: 0.45em; }
+.tpl-compact #article img { max-height: 60mm; }
+.tpl-compact #article figure { margin: 0.6em 0 0.7em; }
+
+@page compact {
+  size: A4;
+  margin: 11mm 12mm 13mm;
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    font-family: "Segoe UI", system-ui, sans-serif;
+    font-size: 7pt;
+    color: #8a8a8a;
+  }
+}
+
+/* ---------- Vorlage: E-Reader / Tablet (A5) ---------- */
+
+.tpl-reader #page, .tpl-reader #article { page: reader; }
+.tpl-reader #article { width: 148mm; min-height: 210mm; padding: 10mm 10mm 12mm; }
+.tpl-reader #title { font-size: calc(var(--fs) * 1.8); }
+.tpl-reader #body p { text-align: left; }
+.tpl-reader #article img { max-height: 70mm; }
+.tpl-reader.cols-2 #body { column-count: 1; column-rule: none; }
+
+@page reader {
+  size: A5;
+  margin: 10mm 10mm 12mm;
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    font-family: "Segoe UI", system-ui, sans-serif;
+    font-size: 7pt;
+    color: #8a8a8a;
+  }
+}
+
+/* ---------- Druck / PDF ---------- */
+
+@page {
+  size: A4;
+  margin: 17mm 16mm 18mm;
+
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    font-family: "Segoe UI", system-ui, sans-serif;
+    font-size: 7.5pt;
+    color: #8a8a8a;
+  }
+}
+
+@media print {
+  body { background: #fff; }
+  #toolbar, #status { display: none !important; }
+  .pick-hover { outline: none !important; background: none !important; }
+  #page { padding: 0; }
+  #page #article {
+    width: auto;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  #article a { text-decoration: none; }
+}

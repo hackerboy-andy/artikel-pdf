@@ -1,0 +1,8 @@
+# Testkopien (vollständige Zeitungsartikel) und Test-PDFs – urheberrechtlich geschützt, nie hochladen
+test/fixtures/
+test/pdfs/
+beispiele/
+
+# Build-Ergebnisse und lokale Werkzeug-Einstellungen
+dist/
+.claude/

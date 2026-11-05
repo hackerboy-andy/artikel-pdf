@@ -1,0 +1,19 @@
+Artikel als PDF – Komponenten von Dritten / Third-party components
+=====================================================================
+
+1. Readability.js (lib/Readability.js), Version 0.6.0
+   Copyright (c) 2010 Arc90 Inc; Mozilla Foundation
+   Lizenz / License: Apache License 2.0 – https://www.apache.org/licenses/LICENSE-2.0
+   Quelle / Source: https://github.com/mozilla/readability
+
+2. PDF.js (lib/pdfjs/pdf.min.mjs, lib/pdfjs/pdf.worker.min.mjs), Version 4.10.38
+   Copyright Mozilla Foundation
+   Lizenz / License: Apache License 2.0 – vollständiger Text in lib/pdfjs/LICENSE
+   Quelle / Source: https://github.com/mozilla/pdf.js
+
+3. Standardschriften von PDF.js (lib/pdfjs/standard_fonts)
+   Foxit-Schriften – Lizenz in lib/pdfjs/standard_fonts/LICENSE_FOXIT
+   Liberation-Schriften – SIL Open Font License, siehe lib/pdfjs/standard_fonts/LICENSE_LIBERATION
+
+Alle Komponenten sind unverändert im Paket enthalten und werden ausschließlich lokal im Browser ausgeführt.
+All components are bundled unmodified and run locally in the browser only.
